@@ -10,10 +10,6 @@ dependencies = []
 [project.urls]
 Repository = "https://github.com/aigazouforest/ComfyUI-WeeklyPromptCalendar"
 
-# TODO before Registry publishing (primary source: https://docs.comfy.org/registry/specifications):
-# - [tool.comfy] PublisherId is required, globally unique, and cannot be changed.
-#   Create a publisher at the Comfy Registry and fill in the id after "@"
-#   only after the owner confirms it. Do not invent this value here.
-
 [tool.comfy]
+PublisherId = "aigazouforest"
 DisplayName = "Weekly Prompt Calendar"
