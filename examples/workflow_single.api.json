@@ -1,0 +1,45 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "your_checkpoint.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "WeeklyPromptCalendar",
+    "inputs": {
+      "calendar_data_store": "{\"selected_key\": \"Mon_1\", \"base_prompt\": \"a quiet garden, \", \"end_prompt\": \"\", \"Mon_1\": \"morning light\", \"Mon_1_label\": \"morning [lora:my_lora]\", \"Mon_2\": \"evening light\", \"Mon_2_label\": \"evening [lora:evening_set]\"}"
+    }
+  },
+  "3": {
+    "class_type": "WeeklyPromptLoraSwitch",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "clip": [
+        "1",
+        1
+      ],
+      "calendar_data": [
+        "2",
+        1
+      ],
+      "name_map": "{\"my_lora\": {\"file\": \"my_lora.safetensors\", \"model\": 0.8, \"clip\": 0.6}, \"style_lora\": \"style_lora.safetensors\", \"evening_set\": [{\"name\": \"style_lora\"}, {\"file\": \"extra.safetensors\", \"model\": 0.5, \"clip\": 0.5}]}"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": [
+        "2",
+        0
+      ],
+      "clip": [
+        "3",
+        1
+      ]
+    }
+  }
+}

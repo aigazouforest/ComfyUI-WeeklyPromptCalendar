@@ -1,0 +1,1 @@
+{"evening_set":[{"name":"style_lora"},{"clip":0.5,"file":"extra.safetensors","model":0.5}],"my_lora":{"clip":0.6,"file":"my_lora.safetensors","model":0.8},"style_lora":"style_lora.safetensors"}
